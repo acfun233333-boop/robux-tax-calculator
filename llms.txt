@@ -1,0 +1,20 @@
+# Robux Tax & 2026 DevEx Calculator
+> Free 4-language (EN/JA/ES/PT) Roblox 30% Marketplace Tax calculator, Reverse Gamepass price solver, PLS DONATE 40% booth calculator, and updated 2026 DevEx USD/JPY/EUR/BRL converter.
+
+## Verified 2026 Roblox Rates
+- Standard Marketplace Tax: 30% fee (creator keeps floor(price * 0.70)). Reverse price = ceil(target / 0.70).
+- PLS DONATE Combined Cut: 40% fee (30% Roblox + 10% game commission = 60% payout).
+- Official 2026 DevEx Standard Rate (Earned Robux post-Sep 5, 2025): $0.0038 per Robux ($114.00 USD per 30,000 minimum).
+- Official US 18+ Qualifying DevEx Rate: $0.0054 per Robux ($162.00 USD per 30,000).
+- Legacy DevEx Rate (pre-Sep 5, 2025): $0.0035 per Robux ($105.00 USD per 30,000).
+
+## Canonical URLs
+- https://acfun233333-boop.github.io/robux-tax-calculator/
+- https://acfun233333-boop.github.io/robux-tax-calculator/pls-donate-tax-calculator.html
+- https://acfun233333-boop.github.io/robux-tax-calculator/robux-to-usd-devex-calculator.html
+- https://acfun233333-boop.github.io/robux-tax-calculator/gamepass-price-chart.html
+- https://acfun233333-boop.github.io/robux-tax-calculator/roblox-ugc-group-payout-fees.html
+- https://acfun233333-boop.github.io/robux-tax-calculator/ja/
+- https://acfun233333-boop.github.io/robux-tax-calculator/es/
+- https://acfun233333-boop.github.io/robux-tax-calculator/pt/
+- Source Repository: https://github.com/acfun233333-boop/robux-tax-calculator
