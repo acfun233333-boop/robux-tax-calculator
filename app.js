@@ -1,6 +1,7 @@
 (function () {
   const CURRENCIES = {
     USD: { sym: '$', rate: 1.0, dec: 2 },
+    CNY: { sym: '¥', rate: 7.25, dec: 2 },
     JPY: { sym: '¥', rate: 154.0, dec: 0 },
     EUR: { sym: '€', rate: 0.92, dec: 2 },
     GBP: { sym: '£', rate: 0.79, dec: 2 },
@@ -18,10 +19,11 @@
     mode: 'after',       // 'after' | 'reverse' | 'plsdonate'
     amount: 1000,
     devexTier: 'standard2026',
-    currency: document.documentElement.lang === 'ja' ? 'JPY' : document.documentElement.lang === 'pt' ? 'BRL' : 'USD'
+    currency: /^zh/i.test(document.documentElement.lang) ? 'CNY' : document.documentElement.lang === 'ja' ? 'JPY' : document.documentElement.lang === 'pt' ? 'BRL' : 'USD'
   };
 
   const $ = (id) => document.getElementById(id);
+  const IS_ZH = /^zh/i.test(document.documentElement.lang || '');
   const fmtInt = (n) => Math.round(n).toLocaleString('en-US');
 
   function calcReverse(target, keepRate) {
@@ -48,16 +50,16 @@
       tax = amt - received;
       keepPct = 70; taxPct = 30;
       mainVal = received;
-      mainKicker = 'You Receive After 30% Roblox Tax (70%)';
-      subLine = 'Listed: ' + fmtInt(listed) + ' R$ · Roblox 30% Fee: -' + fmtInt(tax) + ' R$';
+      mainKicker = IS_ZH ? '扣除 30% 官方税后实际到手 (70%)' : 'You Receive After 30% Roblox Tax (70%)';
+      subLine = IS_ZH ? ('标价：' + fmtInt(listed) + ' R$ · Roblox 扣税：-' + fmtInt(tax) + ' R$') : ('Listed: ' + fmtInt(listed) + ' R$ · Roblox 30% Fee: -' + fmtInt(tax) + ' R$');
     } else if (state.mode === 'reverse') {
       received = amt;
       listed = calcReverse(amt, 0.7);
       tax = listed - received;
       keepPct = 70; taxPct = 30;
       mainVal = listed;
-      mainKicker = 'Set Gamepass / Item Price To (Covers 30% Tax)';
-      subLine = 'Buyer pays ' + fmtInt(listed) + ' R$ · Tax -' + fmtInt(tax) + ' R$ · You keep ' + fmtInt(Math.floor(listed * 0.7)) + ' R$';
+      mainKicker = IS_ZH ? '游戏通行证 / 服装应设定标价（含 30% 税）' : 'Set Gamepass / Item Price To (Covers 30% Tax)';
+      subLine = IS_ZH ? ('买家实付 ' + fmtInt(listed) + ' R$ · 扣税 -' + fmtInt(tax) + ' R$ · 你到手 ' + fmtInt(Math.floor(listed * 0.7)) + ' R$') : ('Buyer pays ' + fmtInt(listed) + ' R$ · Tax -' + fmtInt(tax) + ' R$ · You keep ' + fmtInt(Math.floor(listed * 0.7)) + ' R$');
     } else {
       listed = amt;
       received = Math.floor(amt * 0.6);
@@ -65,8 +67,8 @@
       keepPct = 60; taxPct = 40;
       const revPls = calcReverse(amt, 0.6);
       mainVal = received;
-      mainKicker = 'PLS DONATE Payout (60% After 30% Roblox + 10% Game Cut)';
-      subLine = 'To receive ' + fmtInt(amt) + ' R$ in PLS DONATE, set stand price to ' + fmtInt(revPls) + ' R$';
+      mainKicker = IS_ZH ? 'PLS DONATE 摊位实收（扣 30% 官方 + 10% 游戏分成 = 60%）' : 'PLS DONATE Payout (60% After 30% Roblox + 10% Game Cut)';
+      subLine = IS_ZH ? ('想在 PLS DONATE 实收 ' + fmtInt(amt) + ' R$，摊位通行证请定价 ' + fmtInt(revPls) + ' R$') : ('To receive ' + fmtInt(amt) + ' R$ in PLS DONATE, set stand price to ' + fmtInt(revPls) + ' R$');
     }
 
     const devexBasis = state.mode === 'reverse' ? received : received;
@@ -94,8 +96,8 @@
     if ($('devexProgFill')) $('devexProgFill').style.width = r.pctToMin.toFixed(1) + '%';
     if ($('devexProgText')) {
       $('devexProgText').textContent = r.remaining === 0
-        ? 'Eligible! ≥ 30,000 Earned Robux (' + fmtMoney(r.devexUsd, 'USD') + ' USD)'
-        : r.pctToMin.toFixed(1) + '% (' + fmtInt(r.remaining) + ' R$ more to 30,000 DevEx min)';
+        ? (IS_ZH ? '已达标！≥ 30,000 创作收益 Robux（约 ' + fmtMoney(r.devexUsd, 'USD') + ' USD）' : 'Eligible! ≥ 30,000 Earned Robux (' + fmtMoney(r.devexUsd, 'USD') + ' USD)')
+        : (IS_ZH ? r.pctToMin.toFixed(1) + '%（距 30,000 DevEx 提现门槛还差 ' + fmtInt(r.remaining) + ' R$）' : r.pctToMin.toFixed(1) + '% (' + fmtInt(r.remaining) + ' R$ more to 30,000 DevEx min)');
     }
 
     document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
@@ -140,7 +142,7 @@
       $('copyBtn').addEventListener('click', async () => {
         const r = compute();
         const txt = 'Robux Calculator (' + state.mode.toUpperCase() + '): Listed ' + fmtInt(r.listed) + ' R$ -> Keep ' + fmtInt(r.received) + ' R$ (Tax -' + fmtInt(r.tax) + ' R$) | DevEx @ ' + r.tier.rate + ': ' + fmtMoney(r.devexUsd, 'USD') + ' USD';
-        try { await navigator.clipboard.writeText(txt); showToast('Copied calculation summary!'); } catch { showToast(txt); }
+        try { await navigator.clipboard.writeText(txt); showToast(IS_ZH ? '已复制税率与 DevEx 计算结果！' : 'Copied calculation summary!'); } catch { showToast(txt); }
       });
     }
     if ($('shareBtn')) {
@@ -151,7 +153,7 @@
         u.searchParams.set('mode', state.mode);
         u.searchParams.set('rate', state.devexTier);
         u.searchParams.set('cur', state.currency);
-        try { await navigator.clipboard.writeText(u.href); showToast('Copied shareable link!'); } catch { showToast(u.href); }
+        try { await navigator.clipboard.writeText(u.href); showToast(IS_ZH ? '已复制可分享链接！' : 'Copied shareable link!'); } catch { showToast(u.href); }
       });
     }
     updateUI();

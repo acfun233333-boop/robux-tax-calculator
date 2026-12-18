@@ -18,3 +18,4 @@
 - https://acfun233333-boop.github.io/robux-tax-calculator/es/
 - https://acfun233333-boop.github.io/robux-tax-calculator/pt/
 - Source Repository: https://github.com/acfun233333-boop/robux-tax-calculator
+- Simplified Chinese (简体中文): https://acfun233333-boop.github.io/robux-tax-calculator/zh/
