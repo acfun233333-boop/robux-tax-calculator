@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "indexnow:submit": "node scripts/indexnow-submit.mjs"
+    "indexnow:submit": "node scripts/indexnow-submit.mjs",
+    "test": "node --test tests/properties.test.mjs"
   }
 }
